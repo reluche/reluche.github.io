@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#070b14" id="theme-color-meta">
+  <title>REN WAKAMEDA | iPhone アプリ一覧</title>
+  <meta name="description" content="「あったらいいな」を形にする個人開発iPhoneアプリ一覧。グループアラーム - 一括切替、推しちょこん、ケアとき日和など。">
+  <meta property="og:title" content="REN WAKAMEDA | iPhone アプリ一覧">
+  <meta property="og:description" content="毎日のちょっとした不便を解消する個人開発iPhoneアプリ一覧。App Storeから無料でダウンロードできます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reluche.github.io/apps/">
+  <meta property="og:image" content="https://reluche.github.io/apps/icons/alarm-group.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="icons/alarm-group.png">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: rgba(17, 24, 39, 0.78);
+      --bg-card-hover: rgba(23, 33, 53, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --chip-text: #cbd5e1;
+      --btn-sec-bg: rgba(255, 255, 255, 0.07);
+      --btn-sec-hover: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65);
+      --orb-1: rgba(0, 229, 204, 0.18);
+      --orb-2: rgba(129, 140, 248, 0.18);
+      --orb-3: rgba(244, 114, 182, 0.13);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --chip-text: #334155;
+      --btn-sec-bg: rgba(15, 23, 42, 0.05);
+      --btn-sec-hover: rgba(15, 23, 42, 0.09);
+      --shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.16);
+      --orb-1: rgba(0, 196, 174, 0.16);
+      --orb-2: rgba(99, 102, 241, 0.14);
+      --orb-3: rgba(244, 114, 182, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient aurora background */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.9;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--orb-1);
+      top: -110px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: var(--orb-2);
+      top: 30%;
+      right: -130px;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: var(--orb-3);
+      bottom: -90px;
+      left: 10%;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .studio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00e5cc;
+      box-shadow: 0 0 10px #00e5cc;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 6vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .hero-accent {
+      background: linear-gradient(120deg, #00e5cc 0%, #38bdf8 55%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 0 auto 18px;
+      max-width: 420px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .dev-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--btn-sec-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dev-link:hover {
+      background: var(--btn-sec-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Section label */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* App Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--card-accent, linear-gradient(90deg, #00e5cc, #38bdf8));
+      opacity: 0.9;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .card--alarm {
+      --card-accent: linear-gradient(90deg, #00e5cc, #38bdf8);
+      --btn-bg: linear-gradient(135deg, #00e5cc 0%, #22d3ee 100%);
+      --btn-text: #04131a;
+      --badge-bg: rgba(0, 229, 204, 0.16);
+      --badge-text: #00d4bd;
+      --badge-border: rgba(0, 229, 204, 0.35);
+    }
+
+    html[data-theme="light"] .card--alarm {
+      --badge-text: #047857;
+      --badge-bg: rgba(0, 196, 174, 0.14);
+    }
+
+    .card--oshi {
+      --card-accent: linear-gradient(90deg, #f472b6, #a78bfa);
+      --btn-bg: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      --btn-text: #ffffff;
+      --badge-bg: rgba(244, 114, 182, 0.16);
+      --badge-text: #f472b6;
+      --badge-border: rgba(244, 114, 182, 0.35);
+    }
+
+    html[data-theme="light"] .card--oshi {
+      --badge-text: #be185d;
+    }
+
+    .card--care {
+      --card-accent: linear-gradient(90deg, #34d399, #fb923c);
+      --badge-bg: rgba(52, 211, 153, 0.15);
+      --badge-text: #34d399;
+      --badge-border: rgba(52, 211, 153, 0.32);
+    }
+
+    html[data-theme="light"] .card--care {
+      --badge-text: #047857;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    .price-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .app-name {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .app-tagline {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .app-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .sub-link:hover {
+      color: var(--text);
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--btn-sec-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-sec-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .footer-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 520px) {
+      .wrap {
+        padding: 32px 24px 80px;
+      }
+      .card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="studio-pill">
+        <span class="studio-dot"></span>
+        <span>REN WAKAMEDA APPS</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="ダーク／ライトモード切替" title="外観モード切替">
+        <svg id="iconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <header class="hero">
+      <h1>
+        あったらいいな、を<br>
+        <span class="hero-accent">iPhone に。</span>
+      </h1>
+      <p>毎日のちょっとした手間をラクにする、アカウント登録不要の個人開発アプリ一覧です。</p>
+      <a class="dev-link" href="https://apps.apple.com/jp/developer/ren-wakameda/id6849873273" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1 2.97 1.07.08 2.16-.54 2.82-1.34"/>
+        </svg>
+        App Store 開発者ページを見る
+      </a>
+    </header>
+
+    <div class="section-title">
+      <span>Published Apps</span>
+      <span>iOS</span>
+    </div>
+
+    <main class="cards">
+      <!-- App 1: グループアラーム - 一括切替 -->
+      <article class="card card--alarm">
+        <div class="card-head">
+          <img class="app-icon" src="icons/alarm-group.png" alt="グループアラーム - 一括切替 アプリアイコン" width="68" height="68">
+          <div class="card-meta">
+            <div class="badge-row">
+              <span class="badge">NEW</span>
+              <span class="price-tag">無料 • iPhone</span>
+            </div>
+            <h2 class="app-name">グループアラーム - 一括切替</h2>
+            <p class="app-tagline">スイッチひとつで、まとめてON/OFF</p>
+          </div>
+        </div>
+        <p class="app-desc">
+          「まだアラームを1つずつON/OFFしてない？」平日・休日・朝活などをグループ分けしてワンタップ一括切替。5分おき連続作成やiOS最新AlarmKit対応で、マナーモード・スリープ中でも確実に鳴ります。
+        </p>
+        <div class="chips">
+          <span class="chip">一括ON/OFF</span>
+          <span class="chip">5分おき連続作成</span>
+          <span class="chip">AlarmKit鳴動</span>
+          <span class="chip">ダーク／ライト切替</span>
+        </div>
+        <div class="actions">
+          <a class="btn-primary" href="https://apps.apple.com/jp/app/id6851632373" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1 2.97 1.07.08 2.16-.54 2.82-1.34"/>
+            </svg>
+            App Store で無料ダウンロード
+          </a>
+          <div class="sub-links">
+            <a class="sub-link" href="../alarm-group/">プライバシーポリシー・サポート ›</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- App 2: 推しちょこん -->
+      <article class="card card--oshi">
+        <div class="card-head">
+          <img class="app-icon" src="icons/oshichokon.jpg" alt="推しちょこん アプリアイコン" width="68" height="68">
+          <div class="card-meta">
+            <div class="badge-row">
+              <span class="badge">LIVE</span>
+              <span class="price-tag">無料 • iPhone / iPad</span>
+            </div>
+            <h2 class="app-name">推しちょこん</h2>
+            <p class="app-tagline">推しがちょこんと寄り添うタイマー＆ウィジェット</p>
+          </div>
+        </div>
+        <p class="app-desc">
+          お気に入りの写真やGIFを背景切り抜き＆着せ替えして、ロック画面やDynamic Islandに表示できる自分だけのタイマー。勉強や作業の合間に小さな楽しみを添えられます。
+        </p>
+        <div class="chips">
+          <span class="chip">GIF＆背景切り抜き</span>
+          <span class="chip">Dynamic Island</span>
+          <span class="chip">ロック画面ウィジェット</span>
+          <span class="chip">記念日カウント</span>
+        </div>
+        <div class="actions">
+          <a class="btn-primary" href="https://apps.apple.com/jp/app/id6850698115" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1 2.97 1.07.08 2.16-.54 2.82-1.34"/>
+            </svg>
+            App Store で無料ダウンロード
+          </a>
+          <div class="sub-links">
+            <a class="sub-link" href="../oshichokon/">プライバシーポリシー ›</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- App 3: ケアとき日和 -->
+      <article class="card card--care">
+        <div class="card-head">
+          <img class="app-icon" src="../icon.png" alt="ケアとき日和 アプリアイコン" width="68" height="68">
+          <div class="card-meta">
+            <div class="badge-row">
+              <span class="badge">STUDY</span>
+              <span class="price-tag">介護福祉士 過去問学習</span>
+            </div>
+            <h2 class="app-name">ケアとき日和</h2>
+            <p class="app-tagline">スキマ時間で続く、介護福祉士国家試験対策</p>
+          </div>
+        </div>
+        <p class="app-desc">
+          苦手な問題の復習、ふりがな表示・音声読み上げ、英語表示切替まで備えた国家試験の過去問学習アプリ。登録不要で端末内に学習履歴をしっかり残せます。
+        </p>
+        <div class="chips">
+          <span class="chip">過去問＆苦手復習</span>
+          <span class="chip">ふりがな・読み上げ</span>
+          <span class="chip">英語切替対応</span>
+        </div>
+        <div class="actions">
+          <a class="btn-secondary" href="../support.html">
+            使い方・サポートページを見る ›
+          </a>
+          <div class="sub-links">
+            <a class="sub-link" href="../">プライバシーポリシー ›</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <!-- SNSアカウントができたらここにリンクを追加できます -->
+      <div class="footer-links">
+        <a class="footer-pill" href="https://apps.apple.com/jp/developer/ren-wakameda/id6849873273" target="_blank" rel="noopener noreferrer">
+          App Store 開発者ページ
+        </a>
+        <a class="footer-pill" href="mailto:74daijiro46rossibikeh2@gmail.com">
+          ご要望・お問い合わせ
+        </a>
+      </div>
+      <p class="copyright">© 2026 REN WAKAMEDA</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const meta = document.getElementById('theme-color-meta');
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      const saved = localStorage.getItem('apps_theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        meta.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#070b14');
+        sun.style.display = theme === 'dark' ? 'block' : 'none';
+        moon.style.display = theme === 'light' ? 'block' : 'none';
+      }
+
+      apply(initial);
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('apps_theme', next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
